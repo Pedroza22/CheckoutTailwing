@@ -78,7 +78,7 @@ function CartItemRow({
           />
         </figure>
 
-        <hgroup className="min-w-0 flex-1">
+        <hgroup className="min-w-0 flex-1 flex flex-col justify-center">
           <h3 className="text-xs sm:text-sm font-semibold text-[#2c2c2c] truncate">{item.name}</h3>
           <p className="text-[10px] sm:text-xs text-[#999] mt-0.5">
             {"Ref. "}
@@ -86,7 +86,7 @@ function CartItemRow({
           </p>
         </hgroup>
 
-        <span className="text-xs sm:text-sm text-[#666] w-10 sm:w-14 text-center shrink-0">{item.color}</span>
+        <span className="text-xs sm:text-sm text-[#666] w-10 sm:w-14 text-center shrink-0 flex items-center justify-center">{item.color}</span>
 
         {/* Quantity with circle +/- buttons */}
         <span className="flex items-center gap-0.5 shrink-0">
@@ -202,19 +202,30 @@ export function ShoppingCart() {
           ${isPanelOpen ? "w-72 sm:w-80 lg:w-[340px]" : "w-8 sm:w-10"}
         `}
       >
-        {/* Dots toggle - inside panel, top-left */}
-        <nav
-          onClick={() => setIsPanelOpen(!isPanelOpen)}
-          role="button"
-          tabIndex={0}
-          onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") setIsPanelOpen(!isPanelOpen) }}
+        {/* Dots toggle - visually match the provided design (three-dot pill outside panel) */}
+        <button
+          onClick={() => setIsPanelOpen((v) => !v)}
           aria-label={isPanelOpen ? "Cerrar panel de pago" : "Abrir panel de pago"}
-          className="absolute left-3 sm:left-4 top-14 sm:top-16 flex flex-col items-center gap-2 sm:gap-3 cursor-pointer z-10"
+          onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") setIsPanelOpen((v) => !v) }}
+          style={{
+            position: "absolute",
+            left: "-18px",
+            top: "100px",
+            background: "#2e2a22",
+            borderRadius: "6px 0 0 6px",
+            padding: "14px 8px",
+            display: "flex",
+            flexDirection: "column",
+            gap: "10px",
+            alignItems: "center",
+            cursor: "pointer",
+            zIndex: 10,
+          }}
         >
-          <span className={`w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full transition-colors duration-300 ${isPanelOpen ? "bg-amber-400" : "bg-[#999]"}`} />
-          <span className={`w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full transition-colors duration-300 ${!isPanelOpen ? "bg-amber-400" : "bg-[#777]"}`} />
-          <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#777]" />
-        </nav>
+          <div style={{ width: "8px", height: "8px", borderRadius: "50%", background: "#6b6450" }} />
+          <div style={{ width: "8px", height: "8px", borderRadius: "50%", background: "#d4a000" }} />
+          <div style={{ width: "8px", height: "8px", borderRadius: "50%", background: "#6b6450" }} />
+        </button>
 
         {/* Card Details title */}
         <header
